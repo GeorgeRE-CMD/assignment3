@@ -1,0 +1,40 @@
+q1
+event loop is the hear of node.js it enables non-blocking i/o by processing callbacks
+and managing the execution of asyncronous operations, despite the fact of single js
+thread is used by default by offloading operations to the kernal whenever possible.
+------------------------------------------------------------------------------
+q2
+libuv is what gives the js asyncronous behavior unlike js libuv can perform
+1-timers
+2-open sockets
+3-asyncronous i/o
+4-worker thread pool
+5-event loop
+------------------------------------------------------------------------------
+q3
+when Node.js runs JavaScript, the code is executed by the V8 engine 
+when Node encounters an asynchronous operation node.js APIs and bindings 
+connect the JavaScript code to Node's underlying C/C++ implementation. 
+Depending on the operation, the work is handled by the operating system or libuv's 
+thread pool once the operation completes its callback is scheduled and the Event 
+Loop continuously checks for callbacks/tasks that are ready to be executed on the 
+JavaScript thread.
+------------------------------------------------------------------------------
+q4
+Call Stack = what JavaScript is executing now
+Event Queue = callbacks/tasks waiting to be executed
+Event Loop = decides when waiting callbacks can enter the call stack
+------------------------------------------------------------------------------
+q5
+the Node.js thread Pool is a group of background threads managed by libuv 
+that Node.js can use for certain operations that would otherwise block the main 
+javaScript thread.
+------------------------------------------------------------------------------
+q6
+Node.js executes JavaScript using the V8 engine. 
+Synchronous/blocking operations keep the main JavaScript thread busy until 
+they finish. Asynchronous/non-blocking operations are handled through Node.js 
+APIs and libuv/OS mechanisms, allowing the main JavaScript thread to continue 
+executing other code. When the asynchronous operation is ready 
+its callback/continuation is scheduled and eventually 
+executed by the JavaScript thread.
